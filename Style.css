@@ -1,0 +1,28 @@
+:root { --bg:#f3f6f9; --ink:#14212e; --muted:#516173; --line:#cbd5df; --accent:#1d4ed8; color-scheme:light; }
+body[data-theme=games] { --bg:#f7f4fa; --accent:#8a1c7c; }
+@media (prefers-color-scheme:dark) {
+  :root { --bg:#121a23; --ink:#e8eef4; --muted:#9fb0c0; --line:#2d3b4a; --accent:#8fb0ff; color-scheme:dark; }
+  body[data-theme=games] { --bg:#1b1422; --accent:#f09be4; }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:1.05rem/1.6 system-ui, sans-serif; }
+nav, main, footer { max-width:62rem; margin:auto; padding:1.25rem; }
+nav, nav span, .links { display:flex; flex-wrap:wrap; gap:.5rem 1.25rem; justify-content:space-between; }
+.links, nav span { justify-content:flex-start; }
+a { color:var(--accent); text-underline-offset:.2em; }
+a:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+h1, h2, h3 { font-family:"Bricolage Grotesque", system-ui, sans-serif; line-height:1.15; margin:0 0 .5rem; }
+h1 { font-size:clamp(2.4rem, 7vw, 4.5rem); font-weight:800; max-width:16ch; }
+h2 { font-size:1.3rem; }
+header { padding:3rem 0; }
+header p { max-width:60ch; }
+section { display:grid; grid-template-columns:12rem minmax(0,1fr); gap:1.5rem; border-top:2px solid var(--ink); padding:1.5rem 0 2.5rem; }
+article + article { border-top:1px solid var(--line); margin-top:2rem; padding-top:2rem; }
+h3 { font-size:1.8rem; }
+.meta { color:var(--muted); margin:0 0 .75rem; font-size:.95rem; }
+ul { padding-left:1.2rem; }
+section ul:first-child { margin-top:0; }
+img, iframe { display:block; width:100%; border:0; border-radius:4px; margin:1rem 0; }
+iframe { aspect-ratio:16/9; }
+pre { overflow-x:auto; border-left:4px solid var(--accent); padding:.5rem 1rem; font-size:.9rem; }
+@media (max-width:40rem) { section { grid-template-columns:1fr; gap:.5rem; } }
